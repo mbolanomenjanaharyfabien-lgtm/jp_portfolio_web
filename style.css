@@ -1,0 +1,538 @@
+/* Base */
+* {
+    box-sizing: border-box
+}
+
+:root {
+    color-scheme: dark;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font: 1.05rem/1.6 'Bricolage Grotesque', system-ui, sans-serif
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: #000;
+    z-index: 10
+}
+
+main {
+    max-width: 46rem;
+    margin: auto;
+    padding: 0 1.25rem 3rem
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 3.8rem);
+    line-height: 1.05;
+    margin: 0 0 .75rem;
+    overflow-wrap: anywhere
+}
+
+h2 {
+    color: #e50914;
+    margin: 2rem 0 1rem
+}
+
+section>h2:first-child {
+    margin-top: 0
+}
+
+h3 {
+    margin: 0
+}
+
+p {
+    margin: 0
+}
+
+a {
+    color: #e50914;
+    text-decoration: none
+}
+
+p a,
+li a {
+    color: #fff;
+    overflow-wrap: anywhere
+}
+
+.lien-projets {
+    margin-top: 1.5rem
+}
+
+.texte-suite {
+    margin-top: 1rem
+}
+
+.coordonnees {
+    overflow-wrap: anywhere
+}
+
+.titre-whatsapp {
+    margin-top: 2rem
+}
+
+/* Menu */
+header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5rem 0;
+    background: #000
+}
+
+.logo {
+    display: block;
+    width: 6rem;
+    height: 6rem
+}
+
+[data-mode="light"] .logo {
+    filter: invert(1)
+}
+
+.boutons {
+    display: flex;
+    gap: .5rem
+}
+
+#mode,
+#burger {
+    background: none;
+    border: 1px solid #fff;
+    border-radius: .5rem;
+    color: #fff;
+    padding: .5rem .75rem;
+    cursor: pointer
+}
+
+#burger {
+    font-size: 1.8rem;
+    line-height: 1
+}
+
+nav {
+    display: flex;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: .25rem;
+    margin-top: 1rem
+}
+
+nav[hidden] {
+    display: none
+}
+
+nav a {
+    padding: .3rem 0
+}
+
+/* Sections */
+section {
+    padding: 2.5rem 0;
+    scroll-margin-top: calc(7.5rem + env(safe-area-inset-top, 0px))
+}
+
+.accueil {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    gap: 2rem;
+    align-items: center
+}
+
+.accueil>div:first-child {
+    flex: 1 1 16rem
+}
+
+.photo {
+    width: 11rem;
+    height: 11rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+li {
+    border-top: 1px solid #fff;
+    padding: 1rem 0
+}
+
+.capture {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    border: 1px solid #fff;
+    border-radius: .5rem;
+    margin-bottom: .75rem
+}
+
+/* Compétences */
+.langages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem
+}
+
+.c {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .6rem;
+    padding: 1rem .4rem;
+    border: 1px solid #fff;
+    border-radius: 1rem
+}
+
+.c b {
+    width: 4rem;
+    height: 4rem;
+    display: grid;
+    place-items: center;
+    border-radius: .9rem;
+    background: #e50914;
+    color: #fff;
+    font-size: 1.2rem
+}
+
+.c i {
+    width: 100%;
+    height: .7rem;
+    border-radius: 99px;
+    overflow: hidden;
+    background: #fff
+}
+
+.c i::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: #e50914
+}
+
+.p90 i::before {
+    width: 90%
+}
+
+.p75 i::before {
+    width: 75%
+}
+
+.p60 i::before {
+    width: 60%
+}
+
+.p35 i::before {
+    width: 35%
+}
+
+.p20 i::before {
+    width: 20%
+}
+.icone{width:5rem;height:5rem;object-fit:contain}
+
+/* Contact */
+.ic,
+#mode svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.ic {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-right: .5rem;
+    vertical-align: -.25rem
+}
+
+#mode svg {
+    display: block;
+    width: 1.6rem;
+    height: 1.6rem
+}
+
+label {
+    display: block;
+    margin: 1rem 0 .25rem
+}
+
+input,
+textarea {
+    width: 100%;
+    font: inherit;
+    padding: .6rem;
+    border: 1px solid #fff;
+    border-radius: .4rem;
+    background: #000;
+    color: #fff
+}
+
+.bouton {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .7rem 1.2rem;
+    border-radius: .4rem;
+    background: #e50914;
+    color: #fff
+}
+
+/* Animations */
+.anim {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity .6s, transform .6s
+}
+
+.anim.vu {
+    opacity: 1;
+    transform: none
+}
+
+.c.anim i::before {
+    width: 0;
+    transition: width 1.2s .3s
+}
+
+.c.anim.vu.p90 i::before {
+    width: 90%
+}
+
+.c.anim.vu.p75 i::before {
+    width: 75%
+}
+
+.c.anim.vu.p60 i::before {
+    width: 60%
+}
+
+.c.anim.vu.p35 i::before {
+    width: 35%
+}
+
+.c.anim.vu.p20 i::before {
+    width: 20%
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+}
+
+/* Mode clair */
+:root[data-mode="light"] {
+    color-scheme: light
+}
+
+[data-mode="light"] body,
+[data-mode="light"] body::before,
+[data-mode="light"] header,
+[data-mode="light"] input,
+[data-mode="light"] textarea {
+    background: #fff;
+    color: #000
+}
+
+[data-mode="light"] p a,
+[data-mode="light"] li a,
+[data-mode="light"] #mode,
+[data-mode="light"] #burger {
+    color: #000
+}
+
+[data-mode="light"] .bouton {
+    color: #fff
+}
+
+[data-mode="light"] #mode,
+[data-mode="light"] #burger,
+[data-mode="light"] .photo,
+[data-mode="light"] li,
+[data-mode="light"] .capture,
+[data-mode="light"] .c,
+[data-mode="light"] input,
+[data-mode="light"] textarea {
+    border-color: #000
+}
+
+[data-mode="light"] .c i {
+    background: #000
+}
+
+/* Ordinateur */
+@media(min-width:900px) {
+    main {
+        max-width: 72rem;
+        padding: 0 2.5rem 4rem
+    }
+
+    header {
+        flex-wrap: nowrap;
+        gap: 2rem
+    }
+
+    .logo {
+        width: 5rem;
+        height: 5rem
+    }
+
+    #burger {
+        display: none
+    }
+
+    nav,
+    nav[hidden] {
+        display: flex;
+        flex-direction: row;
+        flex-basis: auto;
+        gap: 2rem;
+        margin: 0 0 0 auto
+    }
+
+    section {
+        padding: 4rem 0;
+        scroll-margin-top: calc(6rem + env(safe-area-inset-top, 0px))
+    }
+
+    h2 {
+        font-size: 2.2rem
+    }
+
+    .accueil {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 4rem;
+        min-height: 65vh
+    }
+
+    .photo {
+        width: 22rem;
+        height: 22rem;
+        flex: none
+    }
+
+    h1 {
+        font-size: 3.8rem
+    }
+
+    #a-propos p {
+        max-width: 48rem;
+        font-size: 1.2rem
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem
+    }
+
+    li {
+        border: 1px solid #fff;
+        border-radius: .8rem;
+        padding: 1rem
+    }
+
+    .capture {
+        max-width: none;
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: top
+    }
+
+    .langages {
+        gap: 1.5rem
+    }
+
+    .c {
+        padding: 2rem 1.5rem;
+        font-size: 1.35rem;
+        gap: 1rem
+    }
+
+    .c b {
+        width: 5.5rem;
+        height: 5.5rem;
+        font-size: 1.8rem
+    }
+
+    .c i {
+        height: 1rem
+    }
+
+    #contact input,
+    #contact textarea {
+        display: block;
+        max-width: 36rem
+    }
+}
+
+/* Texte centré */
+main {
+    text-align: center
+}
+
+.accueil {
+    justify-content: center;
+    text-align: center
+}
+
+.photo,
+.capture {
+    margin-left: auto;
+    margin-right: auto
+}
+
+.langages,
+ul {
+    text-align: center
+}
+
+input,
+textarea {
+    text-align: center
+}
+
+#contact input,
+#contact textarea {
+    margin-left: auto;
+    margin-right: auto
+}
+
+#a-propos p {
+    margin-left: auto;
+    margin-right: auto
+}
+
+.coordonnees {
+    line-height: 2.2
+}
